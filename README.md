@@ -107,20 +107,33 @@ installs TypeScript 7 by default — Next 15 requires TS 6, so it is pinned
 "force-static"` for static export. Next 15.5's generated `next-env.d.ts`
 does not declare global CSS imports, so `css.d.ts` adds the declaration.
 
-## Deploy to Vercel (free tier) — NOT done, needs a tap
+## Deploy to Vercel (free tier) — repo pushed, Vercel import is the remaining tap
 
-```bash
-npm run build   # produces out/
-```
+Repo: **https://github.com/SrgtRambo/savecalc** (public, `main`, commit
+`d03c018`, pushed 2026-12-05; commit author SrgtRambo
+<quinn.jones2500@gmail.com>).
 
-1. Push this folder to a GitHub repo (or drag the `out/` folder into Vercel).
-2. In Vercel: New Project → import the repo → Framework Preset: Next.js →
-   Build Command `npm run build`, Output Directory `out` (static export).
-   Or use the Vercel CLI: `vercel --prod` from this folder.
-3. The site will be live at `https://<project>.vercel.app` — $0, no card.
-4. Update `SITE_URL` in `app/layout.tsx` (`metadataBase`), `app/sitemap.ts`
-   and `app/robots.ts` to the real domain, rebuild, redeploy.
-5. Submit the sitemap in Google Search Console once the domain is final.
+**Why not deployed yet:** the Vercel CLI is not authenticated in this
+environment and the Vercel connector is not connected, so no deploy could
+be run from here. The repo is ready to import — no code changes needed.
+
+**Exact tap (Jones or his parent, in the Vercel dashboard):**
+
+1. vercel.com → Add New → Project → Import Git Repository →
+   `SrgtRambo/savecalc`.
+2. Framework Preset: **Other** (static export — NOT the Next.js preset).
+3. Build Command: `npm run build` · Output Directory: `out`.
+4. Deploy. The site goes live at `https://<project>.vercel.app` — $0, no
+   card, no domain purchase.
+5. After the URL is known: update `SITE_URL` in `app/layout.tsx`
+   (`metadataBase`), `app/sitemap.ts` and `app/robots.ts` from
+   `https://savecalc.example.com` to the real URL, rebuild, redeploy.
+6. Submit the sitemap in Google Search Console once the domain is final.
+
+Local verification (2026-12-05, fresh `npm run build`): build clean, all
+9 routes exported; local server returned HTTP 200 for `/`, `/calculators/`,
+all 7 calculator pages, `/sitemap.xml`, `/robots.txt`. Live-route
+verification still to do after the import.
 
 ## Monetisation — NOT done, needs a parent tap
 
@@ -143,8 +156,12 @@ npm run build   # produces out/
 
 ## Still needs Jones's (or his parent's) tap
 
-1. **Deploy** — push to GitHub + import in Vercel, or `vercel --prod`.
-   No account was created, nothing is live.
+1. **Deploy** — repo pushed to https://github.com/SrgtRambo/savecalc
+   (2026-12-05). Remaining tap: import it in the Vercel dashboard
+   (Framework Preset: Other, Build `npm run build`, Output `out`) —
+   Vercel CLI/connector not authenticated here, so it could not be
+   deployed from this environment. No account was created, nothing is
+   live yet.
 2. **Domain** — ~$10–15/year, parent pays, parent's card. Optional;
    the free Vercel subdomain works first.
 3. **AdSense** — parent-owned account (18+ rule), then paste the ad-unit
